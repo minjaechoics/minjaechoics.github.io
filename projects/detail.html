@@ -96,11 +96,11 @@
           alt: "KB Financial AI Challenge",
           description:
             "An AI agent for young adults' housing decisions with Text-to-SQL RDB-RAG and prior-lien deposit estimation.",
-          body: `<p><span class="award">Excellence Award (KT Award) · Top 1.33%</span> of all entries, including a cash prize and hiring perks.</p><p>Built with <a href="https://yelim8902.github.io/portfolio-website/">Yelim Lee</a> for the 2026 KB Financial AI Challenge hosted by KB Kookmin Bank.</p><iframe class="video" src="https://www.youtube.com/embed/C0442eBrezA" title="ZipJiGi demo video" allowfullscreen></iframe>`,
+          body: `<p><span class="award">Excellence Award (KT Award) · Top 1.33%</span> of all entries, including a cash prize and hiring perks.</p><p>Built with <a href="https://yelim8902.github.io/portfolio-website/">Yelim Lee</a> for the 2026 KB Financial AI Challenge hosted by KB Kookmin Bank.</p><iframe class="video" src="https://www.youtube.com/embed/028Z1jpgcko" title="ZipJiGi demo video" allowfullscreen></iframe>`,
           tags: ["Fintech", "AI Challenge", "RDB-RAG"],
           links: [
             ["Code", "https://github.com/minjaechoics/ZipJiGi"],
-            ["Video", "https://www.youtube.com/watch?v=C0442eBrezA"],
+            ["Video", "https://www.youtube.com/watch?v=028Z1jpgcko"],
           ],
         },
         nemotron: {
@@ -145,6 +145,146 @@
         },
       };
 
+      projects.zipjigi = {
+        title: "ZipJiGi",
+        meta: "Personal Project · Jul–Aug 2026 · KB Financial AI Challenge",
+        image: "../assets/projects/kb_financial_ai_challenge.png",
+        alt: "KB Financial AI Challenge",
+        description:
+          "An award-winning Agentic AI platform for safer housing search and personalized financial decisions.",
+        poster: true,
+        body: `
+          <div class="zipjigi-actionbar">
+            <a class="zipjigi-pdf-button" href="../assets/pdf/zipjigi_upload.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open the ZipJiGi presentation PDF in a new tab">
+              <span>Open / download presentation PDF</span>
+              <small>Opens in a new tab</small>
+            </a>
+          </div>
+
+          <div class="zipjigi-poster-shell">
+            <article class="zipjigi-poster" aria-labelledby="zipjigi-poster-title">
+              <header class="zipjigi-poster__header">
+                <div>
+                  <p class="zipjigi-poster__eyebrow">KB AI Challenge 2026 · Award-winning project</p>
+                  <h2 id="zipjigi-poster-title">ZipJiGi</h2>
+                  <p class="zipjigi-poster__subtitle">An Agentic AI Housing Decision Platform for Safer Rental Search and Personalized Financial Planning</p>
+                  <p class="zipjigi-poster__authors">MinJae Choi · Yelim Lee</p>
+                </div>
+                <div class="zipjigi-poster__award">
+                  <span>Excellence Award</span>
+                  <strong>Top 1.33%</strong>
+                  <small>KT Award · KB Kookmin Bank</small>
+                </div>
+              </header>
+
+              <div class="zipjigi-poster__metrics" aria-label="Key project results">
+                <div><strong>96%</strong><span>agent accuracy</span><small>vs. 70% naive baseline</small></div>
+                <div><strong>4.78×</strong><span>search speed-up</span><small>RDB-RAG evaluation</small></div>
+                <div><strong>0.1320</strong><span>mean pinball loss</span><small>LightGBM Quantile</small></div>
+                <div><strong>15.84 ms</strong><span>per 1,000 inferences</span><small>deposit distribution model</small></div>
+              </div>
+
+              <div class="zipjigi-poster__grid">
+                <section class="zipjigi-poster__panel zipjigi-poster__problem">
+                  <p class="zipjigi-poster__section-label">Research question</p>
+                  <h3>Why is finding a home still so difficult for young adults?</h3>
+                  <p>Thirty prospective renters were surveyed and interviewed about the housing search and contracting process.</p>
+                  <div class="zipjigi-insights">
+                    <div><strong>40%</strong><span>felt exhausted by fragmented information</span></div>
+                    <div><strong>60%</strong><span>struggled with rapidly changing loan conditions</span></div>
+                    <div><strong>86.6%</strong><span>feared hidden jeonse fraud risk*</span></div>
+                  </div>
+                  <small>*Among respondents considering a jeonse rental.</small>
+                </section>
+
+                <section class="zipjigi-poster__panel zipjigi-poster__solution">
+                  <div class="zipjigi-poster__panel-heading">
+                    <div>
+                      <p class="zipjigi-poster__section-label">Proposed system</p>
+                      <h3>One workflow from property discovery to an auditable decision</h3>
+                    </div>
+                    <p>ZipJiGi combines conversational search with a map-first hybrid interface, housing-risk analysis, and personalized financial optimization.</p>
+                  </div>
+                  <img src="../assets/projects/zipjigi-product.png" alt="ZipJiGi mobile and desktop product interfaces, shown in the Korean-localized prototype" loading="eager">
+                </section>
+
+                <section class="zipjigi-poster__panel zipjigi-poster__architecture">
+                  <p class="zipjigi-poster__section-label">System architecture</p>
+                  <h3>Agent orchestration grounded in relational data and verified tools</h3>
+                  <div class="zipjigi-architecture-flow" aria-label="ZipJiGi system architecture">
+                    <div><span>Input</span><strong>Natural-language housing constraints</strong></div>
+                    <i aria-hidden="true"></i>
+                    <div><span>Agent orchestration</span><strong>Planner · Router · Processor</strong></div>
+                    <i aria-hidden="true"></i>
+                    <div><span>Verified tools</span><strong>Property · Safety · Finance · POI</strong></div>
+                    <i aria-hidden="true"></i>
+                    <div><span>Grounded sources</span><strong>Relational databases · Public APIs</strong></div>
+                  </div>
+                  <div class="zipjigi-decision-layer">
+                    <strong>Decision-support layer</strong>
+                    <span>Pareto/MILP optimization</span>
+                    <span>Monte Carlo risk estimation</span>
+                    <span>Traceable recommendation rules</span>
+                  </div>
+                  <p class="zipjigi-poster__caption">A planner–router–processor agent decomposes natural-language constraints, calls verified tools, and records each recommendation for traceability.</p>
+                </section>
+
+                <section class="zipjigi-poster__panel zipjigi-poster__validation">
+                  <p class="zipjigi-poster__section-label">Validation</p>
+                  <h3>Reliable multi-step reasoning under real housing constraints</h3>
+                  <div class="zipjigi-bar-chart" aria-label="Agent accuracy comparison: ZipJiGi 96 percent, naive baseline 70 percent">
+                    <div><span>ZipJiGi</span><i style="--score: 96%"></i><strong>96%</strong></div>
+                    <div><span>Naive</span><i style="--score: 70%"></i><strong>70%</strong></div>
+                  </div>
+                  <ul>
+                    <li>100 benchmark questions across 10 housing and finance categories</li>
+                    <li>Ground truth checked through database queries, code recomputation, and numeric answer matching</li>
+                    <li>The verified multi-step pipeline delivered the largest gains on search → finance → optimization chains</li>
+                  </ul>
+                </section>
+
+                <section class="zipjigi-poster__panel zipjigi-poster__methods">
+                  <p class="zipjigi-poster__section-label">Core methods</p>
+                  <h3>Three technical layers for search, safety, and decision support</h3>
+                  <div class="zipjigi-methods">
+                    <div>
+                      <span class="zipjigi-methods__tag">Search</span>
+                      <h4>Verified RDB-RAG</h4>
+                      <p>Text-to-SQL applies exact budget, location, commute, and loan constraints. A pending-approval state machine prevents silent condition changes, while <code>decision_run_id</code> preserves an auditable trail.</p>
+                    </div>
+                    <div>
+                      <span class="zipjigi-methods__tag">Safety</span>
+                      <h4>Probabilistic risk modeling</h4>
+                      <p>A Beta-Binomial model estimates occupied units. LightGBM quantile regression predicts household deposit distributions, enabling Monte Carlo estimation of senior deposits and recovery risk.</p>
+                    </div>
+                    <div>
+                      <span class="zipjigi-methods__tag">Decision</span>
+                      <h4>Pareto + MILP optimization</h4>
+                      <p>Property, financial-product, and loan combinations are filtered by liquidity and monthly-payment constraints, then ranked across growth, cost, safety, commute, and debt preferences.</p>
+                    </div>
+                  </div>
+                </section>
+              </div>
+
+              <footer class="zipjigi-poster__footer">
+                <p><strong>Contribution.</strong> ZipJiGi turns fragmented housing and finance data into a transparent, user-controlled decision process for young renters.</p>
+                <span>KB Kookmin Bank · 2026</span>
+              </footer>
+            </article>
+          </div>
+
+          <div class="zipjigi-detail-notes">
+            <p><strong>Status:</strong> Completed · <strong>Year:</strong> Jul–Aug 2026 · <strong>With:</strong> <a href="https://yelim8902.github.io/portfolio-website/">Yelim Lee</a> · <strong>Event:</strong> 2026 KB Financial AI Challenge, hosted by KB Kookmin Bank</p>
+            <p>ZipJiGi won the <strong>Excellence Award (KT Award)</strong>, placing in the <strong>top 1.33%</strong> of all entries and receiving a $2,207.86 cash prize and hiring benefits.</p>
+            <iframe class="video" src="https://www.youtube.com/embed/028Z1jpgcko" title="ZipJiGi demo video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>`,
+        tags: ["Fintech", "Agentic AI", "Housing", "Decision Support"],
+        links: [
+          ["Code", "https://github.com/minjaechoics/ZipJiGi"],
+          ["Video", "https://www.youtube.com/watch?v=028Z1jpgcko"],
+        ],
+      };
+
       const key =
         new URLSearchParams(location.search).get("project") || "near-1bit";
       const project = projects[key] || projects["near-1bit"];
@@ -159,7 +299,7 @@
           <p class="page-description">${project.description}</p>
           <p class="article-meta">${project.meta}</p>
         </header>
-        <img class="hero-image" src="${project.image}" alt="${project.alt}">
+        ${project.poster ? "" : `<img class="hero-image" src="${project.image}" alt="${project.alt}">`}
         ${project.body}
         ${links ? `<div class="button-row">${links}</div>` : ""}
         <ul class="tag-list">${tags}</ul>
