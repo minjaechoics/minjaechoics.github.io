@@ -285,9 +285,204 @@
         ],
       };
 
+      projects.zipjigi = {
+        title: "ZipJiGi",
+        meta: "Personal Project · Jul–Aug 2026 · KB Financial AI Challenge",
+        image: "../assets/projects/kb_financial_ai_challenge.png",
+        alt: "KB Financial AI Challenge",
+        description:
+          "A verified Agentic AI system for housing search, rental-risk estimation, and personalized financial decisions.",
+        poster: true,
+        body: `
+          <div class="zipjigi-actionbar">
+            <a class="zipjigi-pdf-button" href="../assets/pdf/zipjigi_upload.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open the ZipJiGi presentation PDF in a new tab">
+              <span>Open / download presentation PDF</span>
+              <small>Opens in a new tab</small>
+            </a>
+          </div>
+
+          <figure class="zj-overview" aria-labelledby="zj-overview-title">
+            <header class="zj-overview__header">
+              <div>
+                <p class="zj-kicker">System overview · KB AI Challenge 2026</p>
+                <h2 id="zj-overview-title">ZipJiGi</h2>
+                <p>Verified search, probabilistic rental-risk estimation, and multi-objective financial optimization in one auditable housing decision system.</p>
+              </div>
+              <div class="zj-award"><strong>Top 1.33%</strong><span>Excellence Award · KT Award</span></div>
+            </header>
+
+            <div class="zj-overview__metrics" aria-label="Key results">
+              <div><strong>30</strong><span>prospective renters interviewed</span></div>
+              <div><strong>96%</strong><span>agent accuracy · 70% baseline</span></div>
+              <div><strong>4.78×</strong><span>RDB-RAG search speed-up</span></div>
+              <div><strong>0.1320</strong><span>mean pinball loss</span></div>
+              <div><strong>15.84 ms</strong><span>1,000 deposit inferences</span></div>
+            </div>
+
+            <div class="zj-overview__body">
+              <section class="zj-overview__problem">
+                <p class="zj-label">Problem evidence</p>
+                <h3>Young renters make high-stakes decisions from fragmented, uncertain information.</h3>
+                <div class="zj-survey">
+                  <div><strong>40%</strong><span>information fatigue</span></div>
+                  <div><strong>60%</strong><span>loan-policy uncertainty</span></div>
+                  <div><strong>86.6%</strong><span>jeonse-fraud concern*</span></div>
+                </div>
+                <small>*13 of 15 respondents considering jeonse.</small>
+              </section>
+
+              <section class="zj-overview__pipeline">
+                <p class="zj-label">End-to-end decision pipeline</p>
+                <div class="zj-flow" aria-label="Natural-language request through auditable recommendation">
+                  <div><span>01</span><strong>User intent</strong><small>Budget · location · commute · risk preference</small></div>
+                  <i aria-hidden="true"></i>
+                  <div><span>02</span><strong>Approval state</strong><small>Explicitly confirm every constraint change</small></div>
+                  <i aria-hidden="true"></i>
+                  <div><span>03</span><strong>RDB-RAG</strong><small>Text-to-SQL + verified map and finance tools</small></div>
+                  <i aria-hidden="true"></i>
+                  <div><span>04</span><strong>Risk model</strong><small>Occupancy + deposit distribution + recovery</small></div>
+                  <i aria-hidden="true"></i>
+                  <div><span>05</span><strong>Pareto + MILP</strong><small>Growth · burden · safety · commute · liquidity</small></div>
+                  <i aria-hidden="true"></i>
+                  <div><span>06</span><strong>Auditable report</strong><small>Recommendation and decision_run_id trace</small></div>
+                </div>
+              </section>
+
+              <section class="zj-overview__models">
+                <article>
+                  <p class="zj-label">Occupancy uncertainty</p>
+                  <div class="zj-equation">π<sub>b</sub> ~ Beta(α, β)</div>
+                  <div class="zj-equation">N<sub>occ</sub> | π<sub>b</sub> ~ Binomial(N<sub>available</sub>, π<sub>b</sub>)</div>
+                  <p>Models building-level vacancy and produces low, base, and high occupancy scenarios.</p>
+                </article>
+                <article>
+                  <p class="zj-label">Deposit quantiles</p>
+                  <div class="zj-equation">q<sub>τ</sub>(x) = Q<sub>τ</sub>[log(1 + D) | X = x]</div>
+                  <div class="zj-equation">D̂<sub>τ</sub> = exp(q<sub>τ</sub>) − 1</div>
+                  <p>LightGBM predicts household deposit distributions in log space for robust senior-deposit estimation.</p>
+                </article>
+                <article>
+                  <p class="zj-label">Pareto selection</p>
+                  <div class="zj-equation">A ≻ B ⇔ ∀i, f<sub>i</sub>(A) ≥ f<sub>i</sub>(B) ∧ ∃j, f<sub>j</sub>(A) &gt; f<sub>j</sub>(B)</div>
+                  <div class="zj-equation">max Σ U<sub>i</sub>q<sub>i</sub>, &nbsp; Σq<sub>i</sub> = 1, &nbsp; q<sub>i</sub> ∈ {0,1}</div>
+                  <p>Removes dominated choices, then selects one feasible option using preference-aware MILP.</p>
+                </article>
+              </section>
+
+              <section class="zj-overview__validation">
+                <div><span>Verified agent</span><strong>96%</strong><i style="--bar: 96%"></i></div>
+                <div><span>Naive single call</span><strong>70%</strong><i style="--bar: 70%"></i></div>
+                <p><strong>Evaluation:</strong> 100 stratified housing-and-finance questions; answers checked against database queries, recomputed code outputs, and numeric values.</p>
+              </section>
+            </div>
+
+            <figcaption>System overview — from user-approved constraints to a grounded, risk-aware, and preference-optimized housing recommendation.</figcaption>
+          </figure>
+
+          <div class="zj-details">
+            <header class="zj-details__intro">
+              <p class="zj-kicker">Detailed methodology</p>
+              <h2>How the system works</h2>
+              <p>The overview above compresses the complete decision flow. The sections below explain the product interaction, grounding strategy, statistical models, optimization constraints, and evaluation protocol.</p>
+            </header>
+
+            <section class="zj-detail-section zj-detail-section--product">
+              <div>
+                <p class="zj-label">Product interaction</p>
+                <h3>Conversational search without surrendering user control</h3>
+                <p>Users express real-life constraints in natural language and explore the resulting properties on a map-first hybrid interface. Proposed condition changes remain pending until the user explicitly approves them.</p>
+                <ul>
+                  <li>Natural-language requirements are translated into explicit, editable filters.</li>
+                  <li>Map results, property cards, and the conversation share one constraint state.</li>
+                  <li>Every executed query and score is grouped under a reproducible <code>decision_run_id</code>.</li>
+                </ul>
+              </div>
+              <img src="../assets/projects/zipjigi-product.png" alt="ZipJiGi mobile and desktop interfaces in the Korean-localized prototype" loading="eager">
+            </section>
+
+            <section class="zj-detail-section">
+              <div class="zj-detail-heading">
+                <p class="zj-label">Verified Agentic Search</p>
+                <h3>Exact relational filtering before expensive external calls</h3>
+                <p>Housing and financial public data are normalized into relational snapshots. Text-to-SQL applies hard numeric constraints, while verified tools add travel time, safety, and local convenience only to the narrowed candidate set.</p>
+              </div>
+              <div class="zj-detail-grid zj-detail-grid--three">
+                <article><strong>Input harness</strong><p>A pending-approval state machine blocks silent changes to budget, location, loan eligibility, or property type.</p></article>
+                <article><strong>Relational grounding</strong><p>SQL intersections enforce exact ranges and eligibility rules that semantic similarity alone cannot guarantee.</p></article>
+                <article><strong>Output trace</strong><p>Queries, hard constraints, tool results, and optimization scores remain backtraceable from the final answer.</p></article>
+              </div>
+              <div class="zj-speed-compare">
+                <div><span>Naive tool chain</span><strong>06:17.735</strong></div>
+                <div><span>Verified RDB-RAG</span><strong>01:18.932</strong></div>
+                <b>4.78× faster</b>
+              </div>
+            </section>
+
+            <section class="zj-detail-section">
+              <div class="zj-detail-heading">
+                <p class="zj-label">Rental-risk estimation</p>
+                <h3>Estimate hidden senior deposits without pre-contract registry access</h3>
+                <p>For multi-family buildings, the system combines probabilistic occupancy with learned deposit quantiles, then samples senior-tenant status to estimate the aggregate prior-lien deposit distribution.</p>
+              </div>
+              <div class="zj-formula-band">
+                <div><span>Occupancy</span><strong>π<sub>b</sub> ~ Beta(α,β)</strong><strong>N<sub>occ</sub>|π<sub>b</sub> ~ Binomial(N<sub>available</sub>,π<sub>b</sub>)</strong></div>
+                <div><span>Deposit quantile</span><strong>q<sub>τ</sub>(x)=Q<sub>τ</sub>[log(1+D)|X=x]</strong><strong>D̂<sub>τ</sub>=exp(q<sub>τ</sub>)−1</strong></div>
+                <div><span>Monte Carlo output</span><strong>Building-level senior-deposit distribution</strong><strong>Recovery-risk sensitivity by occupancy scenario</strong></div>
+              </div>
+              <div class="zj-table-wrap">
+                <table class="zj-table">
+                  <thead><tr><th>Model</th><th>Mean Pinball ↓</th><th>P50 MAE ↓</th><th>1,000 inferences</th></tr></thead>
+                  <tbody>
+                    <tr class="is-best"><td>LightGBM Quantile</td><td>0.1320</td><td>₩3.556M</td><td>15.84 ms</td></tr>
+                    <tr><td>HistGradientBoosting</td><td>0.1322</td><td>₩3.581M</td><td>26.24 ms</td></tr>
+                    <tr><td>GradientBoosting</td><td>0.1386</td><td>₩3.887M</td><td>21.29 ms</td></tr>
+                    <tr><td>RF quantile approximation</td><td>0.1378</td><td>₩3.524M</td><td>77.38 ms</td></tr>
+                    <tr><td>Regional contract-type quantile</td><td>0.2993</td><td>₩8.000M</td><td>1.34 ms</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="zj-detail-section">
+              <div class="zj-detail-heading">
+                <p class="zj-label">Personalized decision optimization</p>
+                <h3>Find a feasible option that is not dominated on the user's priorities</h3>
+                <p>Candidate property × financial-product × loan-amount combinations pass hard affordability constraints, enter the Pareto frontier, and are finally selected through a profile-weighted MILP.</p>
+              </div>
+              <div class="zj-optimization">
+                <div><span>Feasibility constraints</span><ul><li>Initial cash ≤ owned assets + expected support</li><li>Monthly payment ≤ 0.35 × disposable income</li><li>Remaining liquid cash ≥ six months of living expenses</li></ul></div>
+                <div><span>Optimization objectives</span><ul><li>10-year net-asset growth</li><li>Monthly housing burden</li><li>Contract and guarantee risk</li><li>Commute satisfaction, liquidity, and debt avoidance</li></ul></div>
+                <div class="zj-equation-card"><span>Pareto frontier</span><strong>𝒫 = {x ∈ 𝒳<sub>feasible</sub> | ∄y ∈ 𝒳<sub>feasible</sub> : y ≻ x}</strong><span>Final MILP choice</span><strong>max ΣU<sub>i</sub>q<sub>i</sub> s.t. Σq<sub>i</sub>=1</strong></div>
+              </div>
+            </section>
+
+            <section class="zj-detail-section zj-detail-section--evaluation">
+              <div>
+                <p class="zj-label">Evaluation summary</p>
+                <h3>Validated on compound queries, not only single-tool tasks</h3>
+                <p>The 100-question benchmark spans ten housing and finance categories. The largest advantage appears when a request requires chained search, finance eligibility, and optimization.</p>
+              </div>
+              <div class="zj-eval-score"><strong>96%</strong><span>ZipJiGi</span><small>vs. 70% naive baseline</small></div>
+              <div class="zj-eval-score"><strong>+50%</strong><span>complex-chain gain</span><small>on multi-stage reasoning tasks</small></div>
+              <div class="zj-eval-score"><strong>4.78×</strong><span>speed-up</span><small>through candidate-first RDB filtering</small></div>
+            </section>
+
+            <section class="zj-detail-section zj-detail-section--video">
+              <div><p class="zj-label">Demo</p><h3>See the complete workflow</h3><p>From natural-language constraints to a risk-aware housing and financial recommendation.</p></div>
+              <iframe class="video" src="https://www.youtube.com/embed/028Z1jpgcko" title="ZipJiGi demo video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </section>
+          </div>`,
+        tags: ["Fintech", "Agentic AI", "RDB-RAG", "Risk Modeling", "MILP"],
+        links: [
+          ["Code", "https://github.com/minjaechoics/ZipJiGi"],
+          ["Video", "https://www.youtube.com/watch?v=028Z1jpgcko"],
+        ],
+      };
+
       const key =
         new URLSearchParams(location.search).get("project") || "near-1bit";
       const project = projects[key] || projects["near-1bit"];
+      document.body.classList.toggle("zipjigi-page", Boolean(project.poster));
       document.title = `${project.title} · MinJae Choi`;
       const links = (project.links || [])
         .map(([label, href]) => `<a class="button" href="${href}">${label}</a>`)
