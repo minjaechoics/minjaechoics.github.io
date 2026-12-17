@@ -358,8 +358,13 @@
         padding: 0;
       }
 
-      .work-logo.logo-rtaq {
+      .work-logo.logo-rtaq,
+      .work-logo.logo-wide {
         padding: 5px;
+      }
+
+      span.work-title::after {
+        content: none;
       }
 
       .work-item:first-child {
@@ -734,6 +739,17 @@
           <a href="assets/CV_MinJaeChoi.pdf" target="_blank" rel="noopener"
             >CV (PDF)</a
           >
+          <a
+            href="https://scholar.google.com/citations?user=9OqlC34AAAAJ&amp;hl=en"
+            rel="noopener"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3ZM5.18 12.36v4L12 20l6.82-3.64v-4L12 16l-6.82-3.64Z"
+              />
+            </svg>
+            Google Scholar
+          </a>
         </div>
       </section>
 
@@ -744,6 +760,15 @@
         </div>
         <table class="news-list">
           <tbody>
+            <tr>
+              <th scope="row">Dec 2026</th>
+              <td>
+                My first paper,
+                <a href="https://minjaechoics.github.io/rtaq-project/"
+                  ><strong>RTAQ</strong></a
+                >, was accepted to <strong>ICLR 2027</strong>!
+              </td>
+            </tr>
             <tr>
               <th scope="row">Aug 2026</th>
               <td>
@@ -814,7 +839,9 @@
                 <strong>MinJae Choi</strong>, Seung-gyeom Kim, Sukmin Yun, Insu
                 Han
               </p>
-              <p class="work-description"><em>arXiv preprint</em>, 2026</p>
+              <p class="work-description">
+                <span class="award">Accepted at ICLR 2027 (Poster)</span>
+              </p>
               <div class="project-links">
                 <a
                   class="project-link"
@@ -861,6 +888,33 @@
                 Efficient inference research at the Flexible Machine Learning
                 Lab in collaboration with Samsung Electronics.
               </p>
+            </div>
+          </li>
+          <li class="work-item">
+            <img
+              class="work-logo logo-wide"
+              src="assets/projects/sait.svg"
+              alt="Samsung Advanced Institute of Technology (SAIT) logo"
+            />
+            <div>
+              <span class="work-tag">Personal Project</span>
+              <span class="work-title">Samsung AI System Challenge 26/27</span>
+              <p class="work-description">
+                <span class="award">Ranked Top 1</span> · KV Cache Management
+                System for Long Context Processing.
+              </p>
+            </div>
+          </li>
+          <li class="work-item">
+            <img
+              class="work-logo"
+              src="assets/projects/ultralytics.png"
+              alt="Ultralytics logo"
+            />
+            <div>
+              <span class="work-tag">Personal Project</span>
+              <span class="work-title">Ultralytics YOLO27 Challenge</span>
+              <p class="work-description">Hosted by Ultralytics.</p>
             </div>
           </li>
           <li class="work-item">
